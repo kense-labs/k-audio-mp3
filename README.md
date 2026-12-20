@@ -1,6 +1,6 @@
 # k-audio-mp3
 
-K1544 · 音频解码 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1544 · 音频解码 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 纯 K MPEG-1 Layer III (MP3) 帧同步头解析器，校验 0xFF/0xFB 同步字、比特率/采样率表并拒绝不完整帧越界读取。
 
@@ -11,7 +11,7 @@ K1544 · 音频解码 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import audio_mp3;`：
 
 ```sh
-k add kense-labs/k-audio-mp3 --version "^0.1.0"
+k add kense-labs/k-audio-mp3 --version "^0.1.1"
 k lock
 k audit
 ```
