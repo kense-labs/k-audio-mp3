@@ -1,6 +1,6 @@
 package {
     name = "audio_mp3"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1544 K 音频解码 (图形与媒体 / 音频编解码)"
