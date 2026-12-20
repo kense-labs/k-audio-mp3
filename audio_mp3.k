@@ -1,7 +1,7 @@
 namespace audio_mp3;
 
 import std;
-import .internal.core;
+import .internal.audio_mp3_core;
 
 struct Mp3Frame {
     ok:           bool = false,
@@ -21,7 +21,7 @@ fn mp3_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn make_mp3_fixture(br_idx: i64, sr_idx: i64, pad_bit: i64, trunc: bool) -> u8[>..] {
-    return core::make_mp3_frame(br_idx, sr_idx, pad_bit, trunc);
+    return audio_mp3_core::make_mp3_frame(br_idx, sr_idx, pad_bit, trunc);
 }
 
 fn decode_mp3(data: const u8[:]) -> Mp3Frame {
@@ -32,8 +32,8 @@ fn decode_mp3(data: const u8[:]) -> Mp3Frame {
     let br_idx = b2 / 16;
     let sr_idx = (b2 / 4) % 4;
     let pad_bit = (b2 / 2) % 2;
-    let br = core::bitrate_kbps(br_idx);
-    let sr = core::sample_rate_hz(sr_idx);
+    let br = audio_mp3_core::bitrate_kbps(br_idx);
+    let sr = audio_mp3_core::sample_rate_hz(sr_idx);
     if br == 0 || sr == 0 {
         return Mp3Frame { ok: false, rc: 2, .. };
     }

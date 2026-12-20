@@ -1,4 +1,4 @@
-namespace core;
+namespace audio_mp3_core;
 
 import std;
 
