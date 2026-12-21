@@ -12,7 +12,7 @@ struct Mp3Frame {
     samples:      i64  = 0,
 }
 
-fn mp3_diagnostic(rc: i64) -> const u8[:] {
+inline fn mp3_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_mp3_syncword"; }
     if rc == 2 { return "invalid_bitrate_or_samplerate"; }
@@ -20,11 +20,11 @@ fn mp3_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn make_mp3_fixture(br_idx: i64, sr_idx: i64, pad_bit: i64, trunc: bool) -> u8[>..] {
+inline fn make_mp3_fixture(br_idx: i64, sr_idx: i64, pad_bit: i64, trunc: bool) -> u8[>..] {
     return audio_mp3_core::make_mp3_frame(br_idx, sr_idx, pad_bit, trunc);
 }
 
-fn decode_mp3(data: const u8[:]) -> Mp3Frame {
+inline fn decode_mp3(data: const u8[:]) -> Mp3Frame {
     if data.len < 4 || data[0] != 255 || data[1] != 251 {
         return Mp3Frame { ok: false, rc: 1, .. };
     }

@@ -2,7 +2,7 @@ namespace audio_mp3_core;
 
 import std;
 
-fn bitrate_kbps(idx: i64) -> i64 {
+inline fn bitrate_kbps(idx: i64) -> i64 {
     if idx == 1 { return 32; }
     if idx == 5 { return 64; }
     if idx == 9 { return 128; }
@@ -11,14 +11,14 @@ fn bitrate_kbps(idx: i64) -> i64 {
     return 0;
 }
 
-fn sample_rate_hz(idx: i64) -> i64 {
+inline fn sample_rate_hz(idx: i64) -> i64 {
     if idx == 0 { return 44100; }
     if idx == 1 { return 48000; }
     if idx == 2 { return 32000; }
     return 0;
 }
 
-fn make_mp3_frame(br_idx: i64, sr_idx: i64, pad_bit: i64, trunc: bool) -> u8[>..] {
+inline fn make_mp3_frame(br_idx: i64, sr_idx: i64, pad_bit: i64, trunc: bool) -> u8[>..] {
     let br = bitrate_kbps(br_idx);
     let sr = sample_rate_hz(sr_idx);
     let flen = if br > 0 && sr > 0 { (144 * br * 1000) / sr + pad_bit } else { 16 };
